@@ -1,7 +1,8 @@
 # Solar Expanse Faster Cargo Planner
 
 A BepInEx 5 plugin that fixes the mission planner's cargo tab slowing down as cargo grows. Loading
-hundreds of modules (crew compartments, say) used to make each click on **+** take longer than the last.
+hundreds of modules (commonly crew compartments) used to make each click on **+** take longer than the last,
+becoming unbearably slow to plan large missions.
 
 ## The cause
 

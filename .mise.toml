@@ -1,0 +1,9 @@
+[env]
+# Override in .mise.local.toml if your Steam library path differs.
+SOLAR_EXPANSE_ROOT = "C:/Program Files (x86)/Steam/steamapps/common/Solar Expanse"
+
+[tools]
+dotnet = "8"
+
+[task_config]
+includes = ["scripts"]

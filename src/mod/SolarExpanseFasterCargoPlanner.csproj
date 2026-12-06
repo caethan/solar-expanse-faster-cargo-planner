@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>SolarExpanseFasterCargoPlanner</AssemblyName>
+    <RootNamespace>SolarExpanseFasterCargoPlanner</RootNamespace>
+    <Nullable>disable</Nullable>
+    <NoWarn>CS0649;CS0414;CS1591;CS0162;CS8002</NoWarn>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- Game path — SOLAR_EXPANSE_ROOT wins; otherwise fall back to the default Steam location. -->
+  <PropertyGroup>
+    <SolarExpanseRoot>$(SOLAR_EXPANSE_ROOT)</SolarExpanseRoot>
+    <SolarExpanseRoot Condition="'$(SolarExpanseRoot)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Solar Expanse</SolarExpanseRoot>
+    <BepInExCoreDir>$(SolarExpanseRoot)/BepInEx/core</BepInExCoreDir>
+    <!-- The game's mod tool expects one folder per mod and uploads that whole folder to the Workshop. -->
+    <BepInExPluginsDir>$(SolarExpanseRoot)/BepInEx/plugins/SolarExpanseFasterCargoPlanner</BepInExPluginsDir>
+    <SolarExpanseManagedDir>$(SolarExpanseRoot)/Solar Expanse_Data/Managed</SolarExpanseManagedDir>
+  </PropertyGroup>
+
+  <Target Name="ValidateSolarExpanseRoot" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(SolarExpanseRoot)')"
+           Text="Game folder not found: $(SolarExpanseRoot). Set SOLAR_EXPANSE_ROOT to your Solar Expanse install." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.dll')"
+           Text="Missing BepInEx.dll under $(BepInExCoreDir). Install BepInEx in the game folder first." />
+    <Error Condition="!Exists('$(SolarExpanseManagedDir)/Assembly-CSharp.dll')"
+           Text="Missing Assembly-CSharp.dll under $(SolarExpanseManagedDir). Check SOLAR_EXPANSE_ROOT." />
+  </Target>
+
+  <Target Name="CopyToBepInExPlugins" AfterTargets="Build">
+    <MakeDir Directories="$(BepInExPluginsDir)" />
+    <Copy SourceFiles="$(OutputPath)SolarExpanseFasterCargoPlanner.dll"
+          DestinationFolder="$(BepInExPluginsDir)"
+          OverwriteReadOnlyFiles="true" />
+    <Message Text="Installed -> $(BepInExPluginsDir)" Importance="High" />
+  </Target>
+
+  <!-- Lets net472 build with only the .NET SDK installed (no Visual Studio targeting pack needed). -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(SolarExpanseManagedDir)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(SolarExpanseManagedDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(SolarExpanseManagedDir)/UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(SolarExpanseManagedDir)/Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(SolarExpanseManagedDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(SolarExpanseManagedDir)/Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Sirenix.Serialization">
+      <HintPath>$(SolarExpanseManagedDir)/Sirenix.Serialization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

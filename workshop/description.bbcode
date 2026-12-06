@@ -1,0 +1,45 @@
+[h1]Faster Cargo Planner[/h1]
+
+With a lot of cargo loaded, the mission planner's cargo tab gets slower with every module you add: with hundreds of crew compartments, each click on [b]+[/b] takes longer than the one before. This mod fixes that, so adding and removing modules stays quick however full the ship is.
+
+[h2]What's broken[/h2]
+Every change to the cargo throws away the whole cargo list and builds it again from scratch. This happens when you click [b]+[/b] or shift-[b]+[/b] on a module, remove a module, drag cargo onto the planner, or buy a module while the planner is open. Building each row also scans the whole list several times, and each row gets set up twice. So one click does work proportional to the [i]square[/i] of the number of rows, and filling a ship slows down faster and faster.
+
+[h2]The fix[/h2]
+Only the last module row in the list can be edited; every earlier module row is locked. So when you change the cargo, the mod keeps the locked rows as they are and rebuilds only what can have changed:
+[list]
+[*]the last module row,
+[*]resource rows, which stay editable and are re-capped to what's on the planet,
+[*]rows for new cargo.
+[/list]
+Everything else follows the game's own code, so the list looks and behaves exactly as before, just without the wait.
+
+The game's full rebuild still runs when the tab is set up rather than edited (opening the tab, picking a spacecraft, loading a preset), and as a fallback if anything unexpected happens.
+
+[h2]Requirements[/h2]
+[list]
+[*][b]BepInEx 5[/b] (x64) installed in the game folder. Follow the official guide: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3838923827]How to install BepInEx[/url]
+[/list]
+No other dependencies.
+
+[h2]Installation[/h2]
+[olist]
+[*]Install BepInEx 5 (see above) and launch the game once.
+[*]Subscribe to this mod.
+[*]Start the game, then quit it. The game copies subscribed mods into [i]BepInEx\plugins[/i] when it closes.
+[*]Start the game again. The mod is now active.
+[/olist]
+To check that it's working, open [i]BepInEx\LogOutput.log[/i] and look for the line [i]FasterCargoPlanner loaded[/i].
+
+[h2]Configuration[/h2]
+After the first run, edit [i]BepInEx\config\com.mod.solarexpanse.fastercargoplanner.cfg[/i]:
+[list]
+[*][b]General / ReuseCargoRows[/b] (default true): turn off to get the game's original behaviour, for comparison.
+[*][b]Diagnostics / LogTimings[/b] (default false): logs how long each cargo-list refresh takes and how many rows were kept or rebuilt.
+[/list]
+
+[h2]Compatibility[/h2]
+[list]
+[*]Only changes how the cargo list is drawn. Nothing is written to save files, so it is safe to add to or remove from an existing save.
+[*]Works with other BepInEx mods unless they also patch the cargo tab's list refresh.
+[/list]

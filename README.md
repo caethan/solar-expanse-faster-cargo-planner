@@ -52,6 +52,17 @@ The full rebuild still runs when:
 | `General.ReuseCargoRows` | `true` | turn off for the game's original behaviour, to compare |
 | `Diagnostics.LogTimings` | `false` | log each refresh's time and how many rows were kept / built |
 
+## Steam Workshop
+
+The game's built-in mod tool (Mods menu) uploads the whole `BepInEx/plugins/SolarExpanseFasterCargoPlanner/`
+folder, so the build installs there and that folder holds only the DLL and the preview image.
+
+- **Title** comes from the `BepInPlugin` name ("Faster Cargo Planner") and is set only on the first upload.
+- **Preview** is `workshop/SolarExpanseFasterCargoPlanner.png`. The uploader finds it by the DLL's base
+  name, and it must stay under 1 MB. Regenerate it with `python workshop/make_preview.py`.
+- **Description** is set to just `Version: x.y.z` by the uploader. Paste `workshop/description.bbcode`
+  into the Workshop page afterwards.
+
 ## Build
 
 ```powershell
